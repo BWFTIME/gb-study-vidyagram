@@ -431,7 +431,7 @@ export default function App() {
               }}
               className="hover:text-zinc-200 transition-colors"
             >
-              Enrolled
+              Saved
             </button>
             <button
               onClick={() => setShowTelegramModal(true)}

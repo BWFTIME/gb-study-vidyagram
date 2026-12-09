@@ -8,7 +8,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
 
 app.use(express.json());
 
@@ -88,6 +88,11 @@ async function resolveCourseId(rawId: string): Promise<string> {
   const map = await getOldToNewCourseMap();
   return map.get(trimmed) || trimmed;
 }
+
+// Health check endpoint
+app.get('/api/health', (_req: Request, res: Response) => {
+  res.json({ status: 'ok' });
+});
 
 // API: Live Batches list directly from upstream server
 app.get(['/api/batches', '/batches.json'], async (_req: Request, res: Response) => {

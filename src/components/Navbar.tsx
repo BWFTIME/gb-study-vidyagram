@@ -1,4 +1,5 @@
 import React from 'react';
+import { Bookmark } from 'lucide-react';
 import { APP_ICON } from '../utils/helpers.ts';
 
 interface NavbarProps {
@@ -50,15 +51,18 @@ export const Navbar: React.FC<NavbarProps> = ({
           {!isInsideCourse && (
             <button
               onClick={() => onSelectTab(currentTab === 'wishlist' ? 'new' : 'wishlist')}
-              className={`text-xs font-medium tracking-[0.14em] uppercase transition-colors whitespace-nowrap shrink-0 ${
+              className={`inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 ${
                 currentTab === 'wishlist' ? 'text-white' : 'text-zinc-400 hover:text-zinc-200'
               }`}
             >
-              {currentTab === 'wishlist'
-                ? 'All Batches'
-                : enrolledCount > 0
-                ? `Enrolled (${enrolledCount})`
-                : 'Enrolled'}
+              <Bookmark className={`w-4 h-4 ${currentTab === 'wishlist' ? 'fill-current' : ''}`} />
+              <span>
+                {currentTab === 'wishlist'
+                  ? 'All Batches'
+                  : enrolledCount > 0
+                  ? `Save (${enrolledCount})`
+                  : 'Save'}
+              </span>
             </button>
           )}
 
